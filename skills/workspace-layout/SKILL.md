@@ -33,10 +33,13 @@ v2 的規則載入順序（來源：[Instructions](https://opencode.ai/v2/docs/i
 - 專案鏈：從 cwd 往上到 home 之間的所有 `AGENTS.md` 都會載入（最近的優先，之後再補上較上層的）。
 - 若工作區在 **home 目錄之外**，向上搜尋止於 project root。
 - 若 cwd 在 project root **之外**，只載入全域檔。
-- v2 **只認 `AGENTS.md`**，不把 `CLAUDE.md` 當備援。
+- v2 **以 `AGENTS.md` 為主，缺少時會 fallback 讀取 `CLAUDE.md`**（同目錄 `AGENTS.md` 優先）。
 - OpenCode 會把這些檔案**合併**，不會在衝突時取捨或讓某個檔案「勝出」。
 
 因此多 repo workspace（例如 `~/workspace/<專案>/`）開 session 時，workspace 根的 `AGENTS.md` 通常**會被載入**；只有當工作區在 home 外、或 cwd 落在 project root 之外時，上層規則才不會被載入。
+
+- v2 **優先讀取各目錄的 `AGENTS.md`**；若某目錄沒有 `AGENTS.md`，OpenCode 會 fallback 讀取同目錄的 `CLAUDE.md`（全域若沒有 `~/.config/opencode/AGENTS.md`，會 fallback 讀取 `~/.claude/CLAUDE.md`）。同一目錄的 `AGENTS.md` 永遠優先於 `CLAUDE.md`。
+- 可用 `OPENCODE_DISABLE_CLAUDE_CODE_PROMPT=1` 停用 `CLAUDE.md` fallback；`OPENCODE_DISABLE_CLAUDE_CODE=1` 同時停用 `.claude` skills；`OPENCODE_DISABLE_PROJECT_CONFIG=1` 跳過專案 `AGENTS.md` 探索（仍保留全域檔）。
 
 處理方式（由使用者選擇，不自動改設定）：
 
@@ -55,7 +58,7 @@ v2 的規則載入順序（來源：[Instructions](https://opencode.ai/v2/docs/i
 ## 硬規則
 
 1. **Writes single-repo**：一次寫入只針對一個 repo；一次 commit 只能屬於一個 repo。
-2. **Reads cross-repo**：唯讀可跨專案查閱（grep、讀檔、比對）。注意 v2 預設對目前 Location 與 project worktree 之外的路徑要求 `external_directory` 批准（`external_directory: *` 預設為 `ask`）；跨 repo 查閱時若被要求批准，可對 workspace 根下的兄弟 repo 路徑在 `opencode.jsonc` 加 `external_directory: allow`（例如 `{ "action": "external_directory", "resource": "<workspace>/projects/*", "effect": "allow" }`），或逐次批准。
+2. **Reads cross-repo**：唯讀可跨專案查閱（grep、讀檔、比對）。OpenCode v2 預設允許 `external_directory`（不會只因路徑在目前 Location 或 project worktree 之外就要求核准）；若使用者在 `opencode.jsonc` 明確設定 `{ "action": "external_directory", "resource": "*", "effect": "ask" }`，才需對 workspace 根下的兄弟 repo 路徑加 allow 規則（例如 `{ "action": "external_directory", "resource": "<workspace>/projects/*", "effect": "allow" }`），或逐次批准。
 3. 一律使用 `git -C <repo>`；不要在 A 目錄對 B repo 下 git 指令。
 4. **禁止跨 repo `git add`**。不要用 `git add -A` 或 `git add .` 從上層掃描。
 5. 不要為了方便而在巢狀位置再 `git init` 一層（例如在專案外層多包一層 repo）。

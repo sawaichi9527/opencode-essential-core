@@ -20,7 +20,7 @@ OpenCode 會依序搜尋原生與相容目錄，同名 Skill 以後註冊者為�
 
 Windows 的 `~` 對應目前使用者家目錄，不要假設一定在 Documents。
 
-Commands 目錄固定為複數 `commands/`。若發現舊式單數 `command/` 目錄，標示為過時並提示其內容不會被 v2 載入；若兩者同時存在，都要檢查並標示實際生效者與覆蓋風險。
+Commands 目錄以複數 `commands/` 為新檔標準；OpenCode v2.6.x 仍會讀取 legacy 單數 `command/`（已 deprecated），但新檔一律使用 `commands/`。若發現 `command/` 目錄，標示為 legacy deprecated，不要當成「不會被載入」；若與 `commands/` 同時存在，都要檢查並標示實際生效者與覆蓋風險。
 
 ## 檢查項目
 
@@ -32,8 +32,8 @@ Commands 目錄固定為複數 `commands/`。若發現舊式單數 `command/` �
 6. `project-init` 是否包含 `references/AGENTS.template.md` 與 `references/handoff.template.md`。
 7. 是否把 Token、密碼或私鑰直接寫入設定、Skill 或 Command。
 8. Windows 與 WSL 是否誤用彼此的執行檔或虛擬環境。
-9. MCP server 是否配置正常且可連線（`opencode mcp ls`）。
-10. Agent 是否配置正常（`opencode agent list`）。
+9. MCP server 是否配置正常且可連線（`opencode mcp list`）。
+10. Agent 是否配置正常（`opencode debug agents` 列出可用 agents；必要時以 `opencode debug config` 確認設定來源）。
 11. 只提出修改建議；修改前先顯示差異並取得同意。
 
 ## 輸出

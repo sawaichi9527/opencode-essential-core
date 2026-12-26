@@ -31,9 +31,9 @@ description: 結束工作階段時整理完成內容、最新驗證證據、hand
 
 ## 與 v2 內建機制的分工
 
-- v2 會自動產生 session summary、持久化 session（`session list`／`--continue`／`--fork`／`export`），並提供內建 todo（`toread`／`todowrite`）。
+- v2 會自動產生 session summary、持久化 session（`session list`／`--continue`／`--session <id>`／`session export`／`session import`）。
 - 本 Skill 補的是 v2 沒有的**結構化 SWQA 驗證證據**（命令、exit code、DUT／firmware、UART／PCAP／Report 路徑）；v2 的自動摘要只還原對話，不記錄這些。
-- 可選整合：用 `toread` 列出未完成事項，與 `handoff.md` 互相補充；若需保留原始 session 資料，以 `opencode export` 輸出 JSON。
+- 可選整合：未完成事項以 `handoff.md` 記錄（v2.6.7 的工具清單未列 `toread`／`todowrite`，不要依賴）；若需保留原始 session 資料，以 `opencode session export` 輸出 JSON（`opencode export` 不是 v2 CLI 指令）。
 
 ## 完成宣告
 

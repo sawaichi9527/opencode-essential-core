@@ -20,7 +20,7 @@ description: 開始工作階段時讀取專案規則、交接紀錄與 Git 狀�
 
 ## 備註
 
-- v2 會持久化 session：以 `opencode --continue`（或 `-c`）接續上次、`--fork` 分叉接續，前次 session 的完整對話原本即可取得。
+- v2 會持久化 session：以 `opencode --continue`（或 `-c`）接續上次、以 `opencode --session <session-id>` 指定接續或建立 session；`opencode session list` 可查詢、`opencode session export`／`import` 可備份還原，前次 session 的完整對話原本即可取得。
 - `handoff.md` 是結構化交接（含驗證證據），與 v2 自動產生的 session summary 互補；仍以它作為本次優先事項來源。
 
 ## 限制

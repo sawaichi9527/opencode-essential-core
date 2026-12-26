@@ -28,7 +28,7 @@ description: 手動檢查 sawaichi9527 的 OpenCode Core 與 Extension Packs 更
    - `~/.config/opencode/teamwork-install-state.json`
    - 全域 Skills、Commands 與 `opencode.jsonc`
    - 專案 `.opencode/skills/` 與 `.opencode/commands/`
-3. 若沒有安裝基準：視為首次安裝。依 Extension Packs manifest 列出 `default`、`recommended`、`optional` 三層 Pack，並顯示 Pack 的 `category`（`category: other` 不視為新的 tier）。將 `defaultPacks` 標為建議預選，但仍詢問使用者。
+3. 若沒有安裝基準：視為首次安裝。依 Extension Packs manifest 列出 `default`、`recommended`、`optional` 三層 Pack，並顯示各 Pack 的 `kind`、`audience` 與 `installMode`（例如 `token-monitor` 為 `manual` 完全手動安裝、`pwsh7` 為 `semi-manual` 半手動安裝）。將 `defaultPacks` 標為建議預選，但仍詢問使用者。
 4. 若已有安裝基準：依「版本比對規則」計算 Core 與 Extension Packs 的差異，包括已安裝 skill 與已選 plugin 的版本更新。
 5. 依「通知與升級詢問」呈現差異並取得確認；套用後更新安裝基準。
 
@@ -42,13 +42,19 @@ description: 手動檢查 sawaichi9527 的 OpenCode Core 與 Extension Packs 更
   - 已安裝但已不在最新 manifest → `REMOVED`
   - `id + kind` 相同但 `sourcePath` 改變 → `CHANGED`
 - Extension Packs：以 `manifest/packs.json` 比對已選 Packs：
-  - Pack 的 `tier`、`kind`、`audience`、`sourcePath` 改變 → `CHANGED`
-  - 已選外部 plugin（如 `ppt-master`、`playwright-mcp`、`codebase-memory-mcp`、`token-usage`）的固定版本改變 → `CHANGED`（plugin 版本更新）
+  - Pack 的 `tier`、`kind`、`audience`、`sourcePath`、`installMode` 改變 → `CHANGED`
+  - 已選外部 plugin（如 `ppt-master`、`archify`、`playwright-mcp`、`codebase-memory-mcp`、`token-monitor`、`pwsh7`）的固定版本改變 → `CHANGED`（plugin／tool 版本更新）
   - 新增或移除的 Pack → `ADDED` / `REMOVED`
 - CHANGELOG 描述的行為、設定或安裝流程變更 → `COMPATIBILITY`
 - 本機檔案與發布不同 → `LOCAL CONFLICT`，不要覆蓋
 
-plugin 版本更新的判讀：比較最新 manifest 中該 Pack 的 `release` 或 `package` 欄位，與本機安裝基準記錄的固定版本。兩者不同即代表有可用的 plugin 版本更新。
+plugin／tool 版本更新的判讀：比較最新 manifest 中該 Pack 的 `release` 或 `package` 欄位，與本機安裝基準記錄的固定版本。兩者不同即代表有可用的新版本（例如目前 pin：`ppt-master v8.2.0`、`archify v3.4.0`、`@playwright/mcp@0.0.88`、`codebase-memory-mcp@0.13.0`、`pwsh7 v7.6.11`、`token-monitor v0.114.0`）。
+
+`installMode` 判讀與處理：
+
+- `manual`（目前 `token-monitor`）：**完全手動安裝**——只回報版本差異、官方 GitHub Releases 連結與更新內容，不代為下載、安裝或修改設定。
+- `semi-manual`（目前 `pwsh7`）：**半手動安裝**——回報版本差異與官方 GitHub Releases 連結；由使用者手動下載並安裝最新 PowerShell（目前建議 `PowerShell-7.6.11-win-x64.msi` LTS）後，才由 OpenCode／代理接手後續 UTF-8 wrapper、PATH 與 `opencode.jsonc` `shell` 路徑串接；不得在使用者完成手動安裝前自動下載 PowerShell。
+- 未標記 `installMode` 的 Pack 依其 `kind` 與相容性文件處理。
 
 ## 版本要求
 
@@ -61,7 +67,7 @@ Core 僅支援 OpenCode v2.x.x。若本機 OpenCode major < 2 或無法確認，
   "schemaVersion": 2,
   "core": {
     "source": "https://github.com/sawaichi9527/opencode-essential-core",
-    "version": "2.0.14",
+    "version": "2.6.7",
     "commit": "<verified commit>",
     "skills": {
       "environment-check": "skills/environment-check",
@@ -84,13 +90,16 @@ Core 僅支援 OpenCode v2.x.x。若本機 OpenCode major < 2 或無法確認，
   },
   "extensionPacks": {
     "source": "https://github.com/sawaichi9527/opencode-extension-packs",
-    "version": "2.0.14",
+    "version": "2.6.7",
     "commit": "<verified commit>",
     "selected": [],
     "plugins": {
-      "ppt-master": "v6.6.0",
-      "playwright-mcp": "@playwright/mcp@0.0.82",
-      "codebase-memory-mcp": "codebase-memory-mcp@0.11.0"
+      "ppt-master": "v8.2.0",
+      "archify": "v3.4.0",
+      "playwright-mcp": "@playwright/mcp@0.0.88",
+      "codebase-memory-mcp": "codebase-memory-mcp@0.13.0",
+      "pwsh7": "v7.6.11",
+      "token-monitor": "v0.114.0"
     }
   }
 }
@@ -108,7 +117,7 @@ commands 路徑固定記錄為 `commands/<name>.md`（OpenCode v2 的複數目�
    - 全部升級
    - 只升級 Core，或個別 Pack / plugin
    - 暫不升級
-4. 未獲得明確同意前：不修改檔案、不執行 `npm install -g`、不更新 `opencode.jsonc`、不執行 `git pull`。
+4. 未獲得明確同意前：不修改檔案、不執行 `npm install -g`、不更新 `opencode.jsonc`、不執行 `git pull`。對 `installMode: manual`／`semi-manual` 的 Pack 不代為安裝（manual 僅回報；semi-manual 待使用者手動安裝 PowerShell 後才接手 wrapper 與路徑串接）。
 5. 套用後：重新驗證（Core 的 `scripts/check.ps1` / `check.sh`、各 Pack 的 Installation Checks），再更新安裝基準為新的 commit 與版本。
 6. 若沒有更新，明確說明未發現可套用差異，不建立背景排程。
 

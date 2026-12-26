@@ -7,7 +7,7 @@ OpenCode **v2.x.x** 專用的跨平台必要核心套件：以 8 個 Skills 與 
 本專案以 SWQA 自動化開發作為主要驗證場景，但核心內容不綁定公司、部門或特定測試框架，
 也可供 SWRD 與個人專案使用。
 
-> 狀態：v2.0.14（基於 OpenCode v2.0.14 驗證），**僅支援 OpenCode v2.x.x**；v1 相容（版本偵測、`instructions` 欄位、單數 `command/` 目錄）已於 2.0.12 移除，詳見 [CHANGELOG](CHANGELOG.md)。
+> 狀態：v2.6.7（對齊 OpenCode v2.6.7 驗證），**僅支援 OpenCode v2.x.x**；v1 相容（版本偵測、`instructions` 欄位、單數 `command/` 目錄）已於 2.0.12 移除，詳見 [CHANGELOG](CHANGELOG.md)。
 > 內容源自 `mathruffian-dot/opencode-lazy-packs` 的概念，並參考成熟的 AI Coding 精簡修改與驗證原則，
 > 只保留適合 OpenCode 小型團隊使用的部分。
 
@@ -104,11 +104,11 @@ opencode-essential-core/
 
 ## 安裝
 
-### Windows PowerShell
+### Windows（PowerShell 7 / pwsh）
 
 ```powershell
-.\scripts\install.ps1
-.\scripts\check.ps1
+pwsh -NoProfile -ExecutionPolicy Bypass -File .\scripts\install.ps1
+pwsh -NoProfile -ExecutionPolicy Bypass -File .\scripts\check.ps1
 ```
 
 ### WSL / Ubuntu / macOS
@@ -134,15 +134,15 @@ C:\Users\<user>\.config\opencode\skills\
 C:\Users\<user>\.config\opencode\commands\
 ```
 
-安裝腳本會複製全部八個 Core Skills 與一個 Core Command，不做版本偵測。腳本不會自動修改既有 `opencode.jsonc`，也不會安裝 Extension Packs 或第三方 plugin。檢查腳本會確認對應的 Skills、Commands 與兩個 Project Init Reference 存在。
+安裝腳本會複製全部八個 Core Skills 與六個 Core Commands，不做版本偵測。腳本不會自動修改既有 `opencode.jsonc`，也不會安裝 Extension Packs 或第三方 plugin。檢查腳本會確認對應的 Skills、Commands 與兩個 Project Init Reference 存在。
 
 ## 版本要求
 
 本套件僅支援 OpenCode **v2.x.x**：
 
-- 版本編號記錄「該版 pack 基於哪個 OpenCode 版本驗證通過」（如 `2.0.12` = 基於 OpenCode v2.0.12 驗證）。OpenCode 單純發版不會觸發 pack 升版；下次對本 pack 檢討或修正時，再以當時的 OpenCode 版本號作為新版號。
+- 版本編號記錄「該版 pack 基於哪個 OpenCode 版本驗證通過」（如 `2.6.7` = 基於 OpenCode v2.6.7 驗證）。OpenCode 單純發版不會觸發 pack 升版；下次對本 pack 檢討或修正時，再以當時的 OpenCode 版本號作為新版號。
 
-- v2 的專案規則使用內建 `AGENTS.md` 機制；v1 獨有的 `instructions` 設定欄位與單數 `command/` 目錄不在支援範圍。
+- v2 的專案規則以內建 `AGENTS.md` 為主，缺少時會 fallback 讀取 `CLAUDE.md`；v1 獨有的 `instructions` 設定欄位與版本偵測不在本 Core 支援範圍。Core 安裝與檢查一律使用複數 `commands/`；OpenCode v2.6.x 仍會讀取 legacy 單數 `command/`（deprecated），但新檔一律使用 `commands/`。
 - `/teamwork-update-check` 若偵測到 OpenCode major < 2 或無法確認，會標示 `COMPATIBILITY` 提醒，但唯讀檢查仍會執行。
 - `FORCE=1`（PowerShell 用 `-Force`）可用於覆寫既安裝檔案；第二個參數（`-CommandTargetDir`）可強制指定命令目錄。
 
@@ -179,7 +179,7 @@ C:\Users\<user>\.config\opencode\commands\
 sawaichi9527/opencode-extension-packs
 ```
 
-Extension Packs 使用 manifest 分成 Default、Recommended 與 Optional。Core 不會自動安裝其中的第三方 plugin；使用者可透過 `/teamwork-update-check` 取得版本與差異資訊，再自行選擇套用。
+Extension Packs 使用 manifest 分成 Default、Recommended 與 Optional。Core 不會自動安裝其中的第三方 plugin；使用者可透過 `/teamwork-update-check` 取得版本與差異資訊，再自行選擇套用。Extension Packs manifest 亦標記 `installMode`：`token-monitor` 為完全手動安裝（`manual`，只回報版本與官方連結，不代為下載或安裝）、`pwsh7` 為半手動安裝（`semi-manual`，使用者手動安裝 PowerShell 後才由 OpenCode 接手 wrapper 與路徑串接）。
 
 ## 授權與來源
 

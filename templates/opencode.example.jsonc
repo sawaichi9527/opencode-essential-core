@@ -1,31 +1,35 @@
 {
   // Copy only the required sections into your own opencode.jsonc.
+  // OpenCode v2 uses the ordered "permissions" rule list (not v1's "permission" map).
+  // Rules run in order; the last matching rule wins. If no rule matches, OpenCode asks.
   // Do not place secrets directly in this file.
-  "permission": {
-    "skill": {
-      "environment-check": "allow",
-      "config-check": "allow",
-      "project-init": "allow",
-      "session-start": "allow",
-      "session-close": "allow",
-      "git-basic": "allow",
-      "*": "ask"
-    },
-    "bash": {
-      "git status*": "allow",
-      "git diff*": "allow",
-      "git log*": "allow",
-      "git branch*": "allow",
-      "git fetch*": "allow",
-      "git add*": "ask",
-      "git commit*": "ask",
-      "git pull*": "ask",
-      "git push*": "ask",
-      "git reset --hard*": "deny",
-      "git clean -fd*": "deny",
-      "rm -rf*": "deny",
-      "Remove-Item *-Recurse*": "deny",
-      "*": "ask"
-    }
-  }
+  "$schema": "https://opencode.ai/config.json",
+  "permissions": [
+    // Skills: allow the Essential Core skills, ask before other skills.
+    { "action": "skill", "resource": "*", "effect": "ask" },
+    { "action": "skill", "resource": "environment-check", "effect": "allow" },
+    { "action": "skill", "resource": "config-check", "effect": "allow" },
+    { "action": "skill", "resource": "project-init", "effect": "allow" },
+    { "action": "skill", "resource": "session-start", "effect": "allow" },
+    { "action": "skill", "resource": "session-close", "effect": "allow" },
+    { "action": "skill", "resource": "git-basic", "effect": "allow" },
+    { "action": "skill", "resource": "workspace-layout", "effect": "allow" },
+    { "action": "skill", "resource": "teamwork-update-check", "effect": "allow" },
+
+    // Shell: read-only git commands are allowed; writes ask; destructive commands are denied.
+    { "action": "shell", "resource": "*", "effect": "ask" },
+    { "action": "shell", "resource": "git status *", "effect": "allow" },
+    { "action": "shell", "resource": "git diff *", "effect": "allow" },
+    { "action": "shell", "resource": "git log *", "effect": "allow" },
+    { "action": "shell", "resource": "git branch *", "effect": "allow" },
+    { "action": "shell", "resource": "git fetch *", "effect": "allow" },
+    { "action": "shell", "resource": "git add *", "effect": "ask" },
+    { "action": "shell", "resource": "git commit *", "effect": "ask" },
+    { "action": "shell", "resource": "git pull *", "effect": "ask" },
+    { "action": "shell", "resource": "git push *", "effect": "ask" },
+    { "action": "shell", "resource": "git reset --hard*", "effect": "deny" },
+    { "action": "shell", "resource": "git clean -fd*", "effect": "deny" },
+    { "action": "shell", "resource": "rm -rf*", "effect": "deny" },
+    { "action": "shell", "resource": "Remove-Item *-Recurse*", "effect": "deny" }
+  ]
 }

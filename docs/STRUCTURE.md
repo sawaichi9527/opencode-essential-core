@@ -22,13 +22,15 @@
 ```text
 ~/.config/opencode/
 ├── opencode.jsonc
-└── skills/                  # 共用 Skill
+├── skills/                  # 共用 Skill
+└── commands/                # 共用 Command（v2 複數目錄）
 
 <project>/
 ├── AGENTS.md
 ├── handoff.md
 └── .opencode/
-    └── skills/              # 專案限定 Skill
+    ├── skills/              # 專案限定 Skill
+    └── commands/            # 專案限定 Command
 ```
 
 原則：
