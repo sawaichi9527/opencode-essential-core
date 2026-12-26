@@ -10,6 +10,19 @@
 | 分支 | `main`（2.6.7：對齊 OpenCode 2.6.7 的 Skill／Command／權限範本修正；後續 same-version docs follow-up 再收斂 config-check 的 Skill ID／precedence、git branch 唯讀規則與 `.claude` 相容目錄說明；HEAD 以 `git log -1` 為準） |
 | 相容性 | **僅支援 OpenCode v2.x.x**，v1 相容已於 2.0.12 移除 |
 
+## 本次 Session Close 驗證證據（2026-12-26 11:45 +08:00）
+
+環境：Windows 10 LTSC 2021 x64、OpenCode CLI `2.6.7`、PowerShell `7.6.11`、Python `3.15.3`、Node.js `24.18.0`。完整輸出：`C:\Users\Sawaichi\AppData\Local\Temp\opencode\session_close_validation_20261226.log`。
+
+| 檢查 | 命令／方式 | Exit | Duration | 結果 |
+|---|---|---|---|---|
+| Core 安裝檢查 | `pwsh -NoProfile -ExecutionPolicy Bypass -File .\scripts\check.ps1` | 0 | 0.86s | 8 Skills、6 Commands、2 References 全部 `[OK]`；`Essential Core validation passed.` |
+| 本機 skills 一致性 | 8 個 `~/.config/opencode/skills` Core 檔案逐檔 SHA-256 比對 repo | 0 | 0.06s | `diffs=0` |
+| 遠端同步 | `git ls-remote origin/forgejo refs/heads/main` 與 HEAD 比對 | 0 | （併入 2.31s host check） | HEAD=`b11a35f`、origin=`b11a35f`、forgejo=`b11a35f`、synced=True |
+| 版本 | OpenCode CLI `--version`；pwsh／套件版本查詢 | 0 | （併入 2.31s host check） | OpenCode `v2.6.7`、pwsh `7.6.11`、archify `3.4.0`、ppt-master `8.2.0`、codebase-memory-mcp `0.13.0`、token-monitor `0.114.0`、playwright-config `@0.0.88` |
+
+未驗證範圍：本次為文件／Skills／manifest 結構與安裝一致性驗證，無 DUT／硬體或 Runtime 行為變更；未重新執行各 Skill 的完整互動流程；OpenCode 執行中的 session 若尚未重啟，可能仍載入舊版 skill／command 文字。
+
 ## 2.6.7 變更（2026-12-26）
 
 - 版號 `2.0.14` → **`2.6.7`**：對齊 OpenCode **v2.6.7**（主機 `opencode-cli.exe --version` → `opencode v2.6.7`；GitHub latest release `v2.6.7`，2026-12-22 發布）。同步更新 `VERSION`、`manifest/skills.json`、`README.md`、本文件與 `teamwork-update-check` 的 baseline 範例。
