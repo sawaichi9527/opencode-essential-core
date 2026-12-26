@@ -42,10 +42,10 @@ description: 手動檢查 sawaichi9527 的 OpenCode Core 與 Extension Packs 更
   - 已安裝但已不在最新 manifest → `REMOVED`
   - `id + kind` 相同但 `sourcePath` 改變 → `CHANGED`
 - Extension Packs：以 `manifest/packs.json` 比對已選 Packs：
-  - Pack 的 `tier`、`kind`、`audience`、`sourcePath`、`installMode` 改變 → `CHANGED`
+  - Pack 的 `tier`、`kind`、`audience`、`sourcePath`、`installMode`、`sourceRepo` 改變 → `CHANGED`（`sourceRepo` 改變代表來源變更）
   - 已選外部 plugin（如 `ppt-master`、`archify`、`playwright-mcp`、`codebase-memory-mcp`、`token-monitor`、`pwsh7`）的固定版本改變 → `CHANGED`（plugin／tool 版本更新）
   - 新增或移除的 Pack → `ADDED` / `REMOVED`
-- CHANGELOG 描述的行為、設定或安裝流程變更 → `COMPATIBILITY`
+- `documentation`、`compatibility`、`description` 等文件欄位改變，或 CHANGELOG 描述的行為、設定或安裝流程變更 → `COMPATIBILITY`（提供摘要，不單獨視為版本更新）
 - 本機檔案與發布不同 → `LOCAL CONFLICT`，不要覆蓋
 
 plugin／tool 版本更新的判讀：比較最新 manifest 中該 Pack 的 `release` 或 `package` 欄位，與本機安裝基準記錄的固定版本。兩者不同即代表有可用的新版本（例如目前 pin：`ppt-master v8.2.0`、`archify v3.4.0`、`@playwright/mcp@0.0.88`、`codebase-memory-mcp@0.13.0`、`pwsh7 v7.6.11`、`token-monitor v0.114.0`）。

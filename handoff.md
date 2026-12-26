@@ -7,7 +7,7 @@
 | 項目 | 值 |
 |---|---|
 | 版本 | `2.6.7`（`VERSION` / `manifest/skills.json`；對齊 OpenCode v2.6.7 驗證。上一版 `2.0.14`） |
-| 分支 | `main`（2.6.7：對齊 OpenCode 2.6.7 的 Skill／Command／權限範本修正；HEAD 以 `git log -1` 為準） |
+| 分支 | `main`（2.6.7：對齊 OpenCode 2.6.7 的 Skill／Command／權限範本修正；後續 same-version docs follow-up 再收斂 config-check 的 Skill ID／precedence、git branch 唯讀規則與 `.claude` 相容目錄說明；HEAD 以 `git log -1` 為準） |
 | 相容性 | **僅支援 OpenCode v2.x.x**，v1 相容已於 2.0.12 移除 |
 
 ## 2.6.7 變更（2026-12-26）
@@ -20,7 +20,8 @@
 - **`session-start` / `session-close`**：移除不存在的 `--fork`；改列 `--continue`／`--session <id>`／`session list`／`session export`／`session import`；`opencode export` → `opencode session export`；移除不在 2.6.7 工具清單的 `toread`／`todowrite` 依賴。
 - **`teamwork-update-check`**：移除 manifest 已無的 `category` 欄位與已移除的 `token-usage` 範例；baseline 範例更新為 Core/Extension Packs `2.6.7` 與現行 pins（`ppt-master v8.2.0`、`archify v3.4.0`、`@playwright/mcp@0.0.88`、`codebase-memory-mcp@0.13.0`、`pwsh7 v7.6.11`、`token-monitor v0.114.0`）；新增 `installMode` 判讀（`manual`：`token-monitor` 僅回報，不代為安裝；`semi-manual`：`pwsh7` 待使用者手動安裝 PowerShell 後才接手 wrapper／路徑串接）；`installMode` 變更納入 `CHANGED` 比較。
 - **README／`docs/STRUCTURE.md`**：修正「一個 Core Command」為**六個 Core Commands**；Windows 安裝／檢查改用 `pwsh -NoProfile -ExecutionPolicy Bypass -File ...`；更新版本狀態、legacy `command/` 措辭、`CLAUDE.md` fallback 與 `installMode` 說明；結構圖補 `commands/`。
-- 驗證：以 `pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/install.ps1 -Force` 更新主機 Core；`pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/check.ps1` 通過（8 Skills、6 Commands、2 Project Init References）；OpenCode CLI 2.6.7 確認 `debug agents`、`mcp list`、`session --help`、`auth --help` 與 `--version`；`templates/opencode.example.jsonc` 去除註解後可解析為 JSON；GitHub 與 Forgejo 已發布 `v2.6.7` release（tag `v2.6.7`）。
+- 驗證：以 `pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/install.ps1 -Force` 更新主機 Core；`pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/check.ps1` 通過（8 Skills、6 Commands、2 Project Init References）；OpenCode CLI 2.6.7 確認 `debug agents`、`mcp list`、`session --help`、`auth --help` 與 `--version`；`templates/opencode.example.jsonc` 去除註解後可解析為 JSON；GitHub 與 Forgejo 已發布 `v2.6.7` release（tag `v2.6.7` → `aa6cb34`）。
+- Follow-up docs review（same `2.6.7`，main follow-up commit）：`config-check` 改依官方 Skills 指南以路徑推導 Skill ID、`name` 僅為可省略顯示名稱（目錄同名僅為建議）、補 `description` 缺少警告與重複 ID 判定、完整 precedence（內建 → `.claude` → `.agents` → `~/.config/opencode/skills` → 專案 `.opencode/skills` → 設定 `skills` 陣列）與平面 `.md`／`skills` 陣列來源；補專案 `opencode.json(c)`／`.opencode/opencode.json(c)`（cwd 往上）與系統設定路徑。`templates/opencode.example.jsonc` 收窄 `git branch` allow 為唯讀（`git branch`／`--list*`／`--show-current`），寫入 branch 維持 ask，並註明 v2 base policy 預設 allow；`git-basic` 同步。`session-close` 補 experimental todo 預設關閉（`experimental.todo: true` 才提供 `todowrite`）。README／`docs/STRUCTURE.md` 補 `.claude/skills`、cwd→root 搜尋、平面 `.md`、`skills` 陣列與 precedence。`teamwork-update-check` 新增 `sourceRepo` 為 `CHANGED`、文件欄位變更列 `COMPATIBILITY`。重新安裝與 `scripts/check.ps1` 通過（8/6/2）。
 
 ## 專案定位
 
@@ -57,7 +58,7 @@ Core 只保留多數使用者的共通能力，不綁定特定公司、部門或
 
 ## 發布與驗證
 
-- `v2.6.7` 已於 2026-12-26 發布：GitHub 與 Forgejo 皆有 `v2.6.7` release（notes 取自 CHANGELOG 2.6.7），annotated tag `v2.6.7` → 對齊 OpenCode 2.6.7 的版本更新 commit；三方 main 一致。
+- `v2.6.7` 已於 2026-12-26 發布：GitHub 與 Forgejo 皆有 `v2.6.7` release（notes 取自 CHANGELOG 2.6.7），annotated tag `v2.6.7` → `aa6cb34`（版本對齊 commit）；same-version docs/alignment follow-up commit 接續在 `main` 上，三方 main 一致。
 - 驗證證據（2026-12-26，Windows 10 LTSC 主機、OpenCode CLI `2.6.7`）：`pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/install.ps1 -Force` 安裝更新後 Core 到 `~/.config/opencode/skills` 與 `~/.config/opencode/commands`；`scripts/check.ps1` exit 0（8 skills、6 commands、2 Project Init references）；`opencode-cli.exe debug agents`／`mcp list` 為現行有效指令；`templates/opencode.example.jsonc` 註解移除後 `ConvertFrom-Json` 成功。
 - `v2.0.14` 已於 2026-09-23 發布：GitHub 與 Forgejo 皆有 `v2.0.14` release（notes 取自 CHANGELOG 2.0.14），annotated tag `v2.0.14` → `7079a11`，三方 tag 一致。
 - `v2.0.12` 已於 2026-09-22 發布：GitHub 與 Forgejo 皆有 `v2.0.12` release（notes 取自 CHANGELOG 2.0.12），annotated tag `v2.0.12` → `516d103`，三方 tag 一致；此為本 repo 首次發 release。

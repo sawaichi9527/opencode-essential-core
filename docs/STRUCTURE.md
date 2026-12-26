@@ -37,3 +37,4 @@
 
 - 多數專案都需要的行為，可安裝到全域。
 - 與產品、測試框架或專案資料有關的 Skill，優先放在專案域並納入 Git。
+- OpenCode v2 亦掃描相容目錄：全域 `~/.claude/skills`、`~/.agents/skills`，專案 `.claude/skills`、`.agents/skills`（由 cwd 往上逐層）；`.claude` 來源可用 `OPENCODE_DISABLE_CLAUDE_CODE=1` 停用。

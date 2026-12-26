@@ -10,7 +10,7 @@ description: 以小型團隊可理解的方式執行本地 Git 基本操作；�
 - `git status`
 - `git diff`
 - `git log`
-- `git branch`
+- `git branch`（不帶參數）、`git branch --list`、`git branch --show-current`（唯讀查詢）
 - `git remote -v`（輸出前移除可能的 credential）
 - `git fetch`
 
@@ -20,7 +20,7 @@ description: 以小型團隊可理解的方式執行本地 Git 基本操作；�
 - `git commit`
 - `git pull`
 - `git push`
-- branch 切換或建立
+- `git branch` 的寫入操作：切換、建立、改名、刪除（如 `git branch <name>`、`git branch -d/-D/-m/-M`、`git checkout -b`、`git switch -c`）
 
 ## 預設禁止
 
@@ -31,10 +31,11 @@ description: 以小型團隊可理解的方式執行本地 Git 基本操作；�
 
 ## 與 v2 permissions 分工
 
-- 在 OpenCode v2，上述「可直接執行／先詢問／預設禁止」會對應並由 runtime 的 permission 系統強制（action 一律用 `shell`，跨 Windows／Linux／macOS 通用）：唯讀 git（`status`／`diff`／`log`／`branch`／`remote -v`／`fetch`）對應 `shell` + `allow`；寫入 git（`add`／`commit`／`pull`／`push`／branch 切換）對應 `shell` + `ask`；禁止項目設為 `deny`。範例：
+- 在 OpenCode v2，上述「可直接執行／先詢問／預設禁止」會對應並由 runtime 的 permission 系統強制（action 一律用 `shell`，跨 Windows／Linux／macOS 通用；規則依序套用、最後符合者生效，寬規則放前面、例外放後面）：唯讀 git（`status`／`diff`／`log`／`branch` 無參數或 `--list`／`--show-current`／`remote -v`／`fetch`）對應 `shell` + `allow`；寫入 git（`add`／`commit`／`pull`／`push`／branch 切換、建立、改名、刪除）對應 `shell` + `ask`；禁止項目設為 `deny`。範例：
 
 ```jsonc
 { "action": "shell", "resource": "git status *", "effect": "allow" },
+{ "action": "shell", "resource": "git branch --list*", "effect": "allow" },
 { "action": "shell", "resource": "git push *", "effect": "deny" }
 ```
 

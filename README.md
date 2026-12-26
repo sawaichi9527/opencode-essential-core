@@ -19,12 +19,16 @@ OpenCode **v2.x.x** 專用的跨平台必要核心套件：以 8 個 Skills 與 
 AGENTS.md                     專案共用規則
 .opencode/skills/             專案限定 Skills（原生）
 .agents/skills/               專案限定 Skills（相容）
+.claude/skills/               專案限定 Skills（相容；可由 OPENCODE_DISABLE_CLAUDE_CODE=1 停用）
 ~/.config/opencode/skills/    全域共用 Skills（原生）
 ~/.agents/skills/             全域共用 Skills（相容）
+~/.claude/skills/             全域共用 Skills（相容）
 .opencode/commands/           專案限定 Commands
 ~/.config/opencode/commands/  全域共用 Commands
 opencode.jsonc                OpenCode 設定與權限
 ```
+
+OpenCode v2 的專案 Skills 會從目前工作目錄往上到檔案系統根逐層搜尋 `.opencode/skills`、`.agents/skills`、`.claude/skills`；Skill 也可以是平面 `<source>/<name>.md`，或以設定 `skills` 陣列加入相對路徑／`~/`／絕對路徑／HTTP catalog URL。優先序（低→高）：內建 → `.claude/skills` → `.agents/skills` → `~/.config/opencode/skills/` → 專案 `.opencode/skills/` → 設定 `skills` 陣列；同名 Skill ID（由路徑推導）以後註冊者為準。
 
 不會自動建立或安裝 Claude Code Plugin、Codex Plugin、Cursor Rules、跨 Agent Hook 或模式狀態管理。
 
@@ -125,7 +129,7 @@ bash ./scripts/check.sh
 ~/.config/opencode/commands/
 ```
 
-OpenCode v2 也會自動搜尋相容目錄 `~/.agents/skills/`（全域）與 `.agents/skills/`（專案）；若改用 `npx skills add -g -a opencode` 安裝第三方 Skill，實際落點會是 `~/.agents/skills/`。同名 Skill 以後註冊者為準，請避免兩處同名。
+OpenCode v2 也會自動搜尋相容目錄 `~/.agents/skills/`、`~/.claude/skills/`（全域）與 `.agents/skills/`、`.claude/skills/`（專案）；若改用 `npx skills add -g -a opencode` 安裝第三方 Skill，實際落點會是 `~/.agents/skills/`。`.claude` 相容 Skill 可用 `OPENCODE_DISABLE_CLAUDE_CODE=1` 停用；亦可使用平面 `<source>/<name>.md` 或設定 `skills` 陣列（相對路徑／`~/`／絕對路徑／HTTP catalog）。同名 Skill ID（由路徑推導）以後註冊者為準，請避免兩處同名。
 
 Windows 對應：
 
